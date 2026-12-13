@@ -220,36 +220,6 @@ export function liftCrateOntoStack(crateId: string): { seated: boolean; weight: 
   return { seated: true, weight: crate.weight };
 }
 
-/** Return the top stack crate to the floor. */
-export function lowerTopCrateToFloor(): CrateItem | null {
-  const stacked = deck.crates
-    .filter((row) => row.place === 'stack' && row.stackOrder != null)
-    .sort((a, b) => (b.stackOrder ?? 0) - (a.stackOrder ?? 0));
-  const top = stacked[0];
-  if (!top) {
-    return null;
-  }
-  const crates = deck.crates.map((row) =>
-    row.id === top.id ? { ...row, place: 'floor' as const, stackOrder: null } : row,
-  );
-  commit({ ...deck, crates }, ready);
-  persist();
-  return top;
-}
-
-/** Wipe the over-mark when the stack is empty. */
-export function redrawLoadLine(): boolean {
-  if (stackWeightOf(deck) > 0) {
-    return false;
-  }
-  if (!deck.lineMarkedOver) {
-    return true;
-  }
-  commit({ ...deck, lineMarkedOver: false }, ready);
-  persist();
-  return true;
-}
-
 /** Put every crate back on the floor and clear the mark. */
 export function resetCrateDeck(): void {
   const crates = deck.crates.map((row) => ({

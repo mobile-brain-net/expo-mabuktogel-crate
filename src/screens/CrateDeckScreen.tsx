@@ -3,14 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-  DeckBoard,
-  liftCrate,
-  lowerCrate,
-  redrawLoadLine,
-  resetCrateDeck,
-  useCrateDeck,
-} from '../crate';
+import { DeckBoard, liftCrate, resetCrateDeck, useCrateDeck } from '../crate';
 import type { CrateStackParamList } from '../navigation/CrateNavigator';
 import { crateColors } from '../theme/crateColors';
 
@@ -52,25 +45,6 @@ export function CrateDeckScreen({ navigation }: Props) {
       return;
     }
     setNotice(`Weight ${result.weight} crossed the line. It stays on the floor. The line is marked over.`);
-  }
-
-  function onLower() {
-    const lowered = lowerCrate();
-    if (!lowered) {
-      setNotice('The stack has no crate to lower.');
-      return;
-    }
-    setSelectedId(lowered.id);
-    setNotice(`Weight ${lowered.weight} returned to the floor.`);
-  }
-
-  function onRedraw() {
-    const ok = redrawLoadLine();
-    if (!ok) {
-      setNotice('Empty the stack before redrawing the load line.');
-      return;
-    }
-    setNotice('Load line redrawn.');
   }
 
   return (
@@ -121,20 +95,6 @@ export function CrateDeckScreen({ navigation }: Props) {
 
         <Pressable accessibilityRole="button" onPress={onLift} style={styles.primary}>
           <Text style={styles.primaryLabel}>Lift onto stack</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          onPress={onLower}
-          style={[styles.secondary, stackCrates.length === 0 && styles.quiet]}
-        >
-          <Text style={styles.secondaryLabel}>Lower top crate</Text>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          onPress={onRedraw}
-          style={[styles.secondary, (!lineMarkedOver || stackWeight > 0) && styles.quiet]}
-        >
-          <Text style={styles.secondaryLabel}>Redraw load line</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
