@@ -45,7 +45,7 @@ export function CrateNavigator() {
         <Stack.Screen
           name="CrateDeck"
           component={CrateDeckScreen}
-          options={{ title: 'Mabuktogel crate board' }}
+          options={{ title: 'Mabuktogel crate' }}
         />
         <Stack.Screen name="CrateList" component={CrateListScreen} options={{ title: 'Crates' }} />
         <Stack.Screen name="CrateSide" component={CrateSideScreen} options={{ title: 'Side stack' }} />

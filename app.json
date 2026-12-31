@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "Mabuktogel crate board",
+    "name": "Mabuktogel crate",
     "slug": "expo-mabuktogel-crate",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#1A0505",
     "android": {
       "package": "app.mabukdeck.crate.pkfihd",
-      "versionCode": 1,
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1A0505"
@@ -34,7 +34,8 @@
     },
     "owner": "atothemb",
     "plugins": [
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-updates"
     ],
     "runtimeVersion": {
       "policy": "appVersion"
